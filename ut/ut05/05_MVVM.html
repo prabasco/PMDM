@@ -2300,35 +2300,29 @@
 </span></code></pre></div>
 <h2 id="actividades">Actividades<a class="headerlink" href="#actividades" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong><abbr title="Actividades de clase.">AC</abbr> 507</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr> / <abbr title="Se han identificado los fundamentos de la programación orientada a objetos.">CE2a</abbr> / <abbr title="Escala de valores.">IC1</abbr> / 1p). Implementa un RecyclerView que muestre una lista de nombres:</li>
-</ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><span class="linenos" data-linenos="1 "></span>"Ana", "Carlos", "Marta", "Elena", "Luis"
-</span></code></pre></div>
-<p>Requisitos
-  - Adapter y ViewHolder propios.
-  - Layout <code>item_nombre.xml</code> con un único <code>TextView</code>.
-  - El RecyclerView debe mostrarse en la Activity con LinearLayoutManager.</p>
-<p>NO es necesario MVVM todavía.</p>
-<ul>
-<li><strong><abbr title="Actividades de clase.">AC</abbr> 508</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr> / <abbr title="Se han identificado los fundamentos de la programación orientada a objetos.">CE2a</abbr> / <abbr title="Escala de valores.">IC1</abbr> / 1p). ViewModel + RecyclerView + Listado de objetos. Combina los conceptos ya aprendidos:</li>
-</ul>
-<ol>
-<li>Crea un <code>data class Alumno(nombre: String, nota: Double)</code>.</li>
-<li>Implementa un <code>AlumnoViewModel</code> que exponga un <code>LiveData&lt;List&lt;Alumno&gt;&gt;</code>.</li>
-<li>Prepara la lista inicial en el init del ViewModel.</li>
-<li>Muestra los datos en un RecyclerView usando un Adapter.</li>
 <li>
-<p>Muestra en cada elemento:</p>
-<ul>
-<li>nombre</li>
-<li>nota</li>
-<li>texto <code>"APTO"</code> si nota ≥ 5 o <code>"NO APTO"</code> en caso contrario.</li>
-</ul>
+<p><strong><abbr title="Actividades de clase.">AC</abbr> 507</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr> / <abbr title="Se han identificado los fundamentos de la programación orientada a objetos.">CE2a</abbr> / <abbr title="Escala de valores.">IC1</abbr> / 3p). CODELAB - Etapas del ciclo de vida de la actividad:</p>
 </li>
-</ol>
-<p>NO se requiere corrutinas ni repository.
-  Solo MVVM + RecyclerView + LiveData.</p>
-<ul>
+<li>
+<p><a href="https://developer.android.com/courses/pathways/android-basics-compose-unit-4-pathway-1?hl=es-419">Curso UD 04 - MVVM</a></p>
+</li>
+<li>
+<p><a href="https://developer.android.com/codelabs/basic-android-kotlin-compose-activity-lifecycle?hl=es-419#0">Codelab: Etapas del ciclo de vida de la actividad</a></p>
+<p>En este codelab, aprenderás sobre una parte fundamental de Android: el ciclo de vida de la actividad.</p>
+<p>Durante su vida útil, una actividad pasa por varios estados y, a veces, regresa a ellos. Esta transición entre estados se conoce como ciclo de vida de la actividad.</p>
+<p>En Android, una actividad es el punto de entrada para interactuar con el usuario.</p>
+<p>El ciclo de vida de la actividad se extiende desde la creación de la actividad hasta su destrucción, cuando el sistema recupera los recursos de esa actividad. A medida que un usuario navega dentro de una actividad y fuera de ella, cada actividad pasa de un estado a otro en su ciclo de vida.</p>
+</li>
+<li>
+<p><strong><abbr title="Actividades de clase.">AC</abbr> 508</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr> / <abbr title="Se han identificado los fundamentos de la programación orientada a objetos.">CE2a</abbr> / <abbr title="Escala de valores.">IC1</abbr> / 3p). CODELAB: ViewModel y el estado en Compose:</p>
+</li>
+<li>
+<p><a href="https://developer.android.com/courses/pathways/android-basics-compose-unit-4-pathway-1?hl=es-419">Curso UD 04 - MVVM</a></p>
+</li>
+<li>
+<p><a href="https://developer.android.com/codelabs/basic-android-kotlin-compose-viewmodel-and-state?hl=es-419#0">Codelab: ViewModel y el estado en Compose</a></p>
+<p>En este codelab, aprenderás a usar ViewModel, uno de los componentes de la arquitectura de las bibliotecas de Android Jetpack que pueden almacenar los datos de tu app. Los datos almacenados no se pierden si el framework destruye y vuelve a crear las actividades durante un cambio de configuración u otros eventos. Sin embargo, los datos se pierden si la actividad se destruye debido al cierre del proceso. El ViewModel solo almacena en caché los datos mediante recreaciones de actividad rápidas.</p>
+</li>
 <li>
 <p><strong><abbr title="Prácticas">PR</abbr> 509</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr> / <abbr title="Se han identificado los fundamentos de la programación orientada a objetos.">CE2a</abbr> / <abbr title="Escala de valores.">IC1</abbr> / 5p). Construir la app <strong>TaskManager Ultra Mega Pro</strong>, que gestiona una lista de tareas simuladas. Debe cumplir:</p>
 </li>
@@ -2349,14 +2343,14 @@
 <li>Una pantalla de detalle.
   - Modelo (mínimo). Se ha de utilizar un fichero que haga las veces de base de datos.</li>
 </ol>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><span class="linenos" data-linenos="1 "></span>data class Pokemon(
-</span><span id="__span-16-2"><span class="linenos" data-linenos="2 "></span>    val id: Int,
-</span><span id="__span-16-3"><span class="linenos" data-linenos="3 "></span>    val nombre: String,
-</span><span id="__span-16-4"><span class="linenos" data-linenos="4 "></span>    val tipoPrincipal: String,
-</span><span id="__span-16-5"><span class="linenos" data-linenos="5 "></span>    val imagen: Int,
-</span><span id="__span-16-6"><span class="linenos" data-linenos="6 "></span>    val descripcion: String,
-</span><span id="__span-16-7"><span class="linenos" data-linenos="7 "></span>    var favorito: Boolean
-</span><span id="__span-16-8"><span class="linenos" data-linenos="8 "></span>)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><span class="linenos" data-linenos="1 "></span>data class Pokemon(
+</span><span id="__span-15-2"><span class="linenos" data-linenos="2 "></span>    val id: Int,
+</span><span id="__span-15-3"><span class="linenos" data-linenos="3 "></span>    val nombre: String,
+</span><span id="__span-15-4"><span class="linenos" data-linenos="4 "></span>    val tipoPrincipal: String,
+</span><span id="__span-15-5"><span class="linenos" data-linenos="5 "></span>    val imagen: Int,
+</span><span id="__span-15-6"><span class="linenos" data-linenos="6 "></span>    val descripcion: String,
+</span><span id="__span-15-7"><span class="linenos" data-linenos="7 "></span>    var favorito: Boolean
+</span><span id="__span-15-8"><span class="linenos" data-linenos="8 "></span>)
 </span></code></pre></div>
 <ul>
 <li>ViewModel<ul>
