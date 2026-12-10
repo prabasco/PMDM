@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://github.com/prabasco/PMDM/proyecto/00_Inicio_Proyecto_MyBookshelf.html">
+        <link rel="canonical" href="https://github.com/prabasco/PMDM/proyecto/01_Fase1_Proyecto_MyBookshelf.html">
       
       
         <link rel="prev" href="../kotlin/04_POO.html">
@@ -560,7 +560,7 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="00_Inicio_Proyecto_MyBookshelf.html" class="md-nav__link md-nav__link--active">
+      <a href="01_Fase1_Proyecto_MyBookshelf.html" class="md-nav__link md-nav__link--active">
         
   
   
@@ -2349,6 +2349,7 @@
 <li>Abre <strong>Device Manager</strong>, crea un dispositivo virtual con una imagen compatible o selecciona un teléfono conectado. Ejecuta <strong>Run ‘app’</strong>. Debe aparecer el saludo de la plantilla.</li>
 <li>Abre <code>app/build.gradle.kts</code> y localiza <code>namespace</code> en <code>android</code> y <code>applicationId</code> en <code>defaultConfig</code>. Ambos deben valer <code>"com.pmdm.mybookshelf"</code>. El primero sitúa las clases generadas del módulo y el segundo identifica la aplicación instalada.</li>
 </ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../img/proyecto/Proyecto_Fase1.png" data-desc-position="bottom"><img alt="Proyecto_Fase1" src="../img/proyecto/Proyecto_Fase1.png"></a></p>
 <p><strong>Cómo preparar las pruebas intermedias.</strong> Abre <code>MainActivity.kt</code>. Dentro de <code>setContent</code>, conserva <code>MyBookshelfTheme { … }</code> y sustituye su contenido (incluido el <code>Scaffold</code> de la plantilla) por la llamada de prueba que indique cada etapa. Una función <code>@Composable</code> describe una parte de la interfaz. Compose vuelve a ejecutar las partes que leen un estado cuando este cambia.</p>
 <p><strong>Cómo crear cada archivo.</strong> Cuando aparezca una ruta como <code>screens/home/HomeScreen.kt</code>, haz clic derecho en el paquete raíz y selecciona <strong>New → Package</strong> para crear <code>com.pmdm.mybookshelf.screens.home</code> si todavía no existe. Dentro de ese paquete selecciona <strong>New → Kotlin Class/File → File</strong>, escribe <code>HomeScreen</code> e introduce el bloque completo, incluida una sola declaración <code>package</code>. En los fragmentos de prueba de la actividad, usa <strong>Alt+Intro → Import</strong> para incorporar las clases o funciones que Android Studio subraye.</p>
 <p><strong>Configura las bibliotecas.</strong> Gradle descarga las dependencias que declara el módulo. Añade estas líneas al bloque <code>dependencies</code> de <strong>app/build.gradle.kts</strong>. Lifecycle conectará el estado con la actividad y Navigation 3 representará las pantallas mediante rutas.</p>
