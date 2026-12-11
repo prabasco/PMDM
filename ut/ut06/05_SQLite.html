@@ -8,6 +8,10 @@
         <link rel="canonical" href="https://github.com/prabasco/PMDM/ut/ut06/05_SQLite.html">
       
       
+        <link rel="prev" href="04_MemoriaSD.html">
+      
+      
+        <link rel="next" href="06_Room.html">
       
       
         
@@ -18,7 +22,7 @@
     
     
       
-        <title>Almacenamiento en una base de datos SQLite - Programación multimedia y dispositivos móviles</title>
+        <title>05. Bases de datos SQLite - Programación multimedia y dispositivos móviles</title>
       
     
     
@@ -120,7 +124,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Almacenamiento en una base de datos SQLite
+              05. Bases de datos SQLite
             
           </span>
         </div>
@@ -1915,6 +1919,499 @@
   
 
     
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 06. Almacenamiento de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 06. Almacenamiento de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 06
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="01_AlmacenamientoDatos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Almacenamiento de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="02_SharedPreferences.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. SharedPreferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="03_MemoriaInterna.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03. Memoria interna
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="04_MemoriaSD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04. Memoria SD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05. Bases de datos SQLite
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="05_SQLite.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05. Bases de datos SQLite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#enunciado-del-ejercicio-gestion-de-articulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enunciado del ejercicio: gestión de artículos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-clase-sqliteopenhelper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 Clase SQLiteOpenHelper
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1 Clase SQLiteOpenHelper">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adminsqliteopenhelperkt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdminSQLiteOpenHelper.kt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-interfaz-visual-xml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 Interfaz visual (XML)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2 Interfaz visual (XML)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#activity_mainxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        activity_main.xml
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-activity-kotlin-con-operaciones-crud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 Activity (Kotlin) con operaciones CRUD
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3 Activity (Kotlin) con operaciones CRUD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mainactivitykt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MainActivity.kt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explicacion-resumida-de-cada-operacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explicación resumida de cada operación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Explicación resumida de cada operación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-alta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 Alta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-consulta-por-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 Consulta por código
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-consulta-por-descripcion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 Consulta por descripción
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-baja-por-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4 Baja por código
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-modificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5 Modificación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividad
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="06_Room.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06. Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -2338,6 +2835,44 @@ Por ello, las consultas se hacen con <strong>parámetros</strong> (<code>?</code
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="04_MemoriaSD.html" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 04. Memoria SD">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                04. Memoria SD
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="06_Room.html" class="md-footer__link md-footer__link--next" aria-label="Siguiente: 06. Room">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                06. Room
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
     
   
   <div class="md-footer-meta md-typeset">
