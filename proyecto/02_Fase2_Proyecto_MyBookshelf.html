@@ -1,0 +1,3419 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/prabasco/PMDM/proyecto/02_Fase2_Proyecto_MyBookshelf.html">
+      
+      
+        <link rel="prev" href="01_Fase1_Proyecto_MyBookshelf.html">
+      
+      
+        <link rel="next" href="../ut/ut01/ResumenUT.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Fase 2: Arquitectura MVVM - Programación multimedia y dispositivos móviles</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra_index.css">
+    
+      <link rel="stylesheet" href="../css/extra_pd.css">
+    
+      <link rel="stylesheet" href="../css/extra_tablasresumen.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-green" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mybookshelf-fase-2-migracion-a-mvvm" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../index.html" title="Programación multimedia y dispositivos móviles" class="md-header__button md-logo" aria-label="Programación multimedia y dispositivos móviles" data-md-component="logo">
+      
+  <img src="../img/logofp.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación multimedia y dispositivos móviles
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fase 2: Arquitectura MVVM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="light-green" data-md-color-accent="pink" aria-label="Cambiar a modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="light-green" data-md-color-accent="pink" aria-label="Cambiar a modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Programación multimedia y dispositivos móviles" class="md-nav__button md-logo" aria-label="Programación multimedia y dispositivos móviles" data-md-component="logo">
+      
+  <img src="../img/logofp.png" alt="logo">
+
+    </a>
+    Programación multimedia y dispositivos móviles
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kotlin
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kotlin
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kotlin/00_Intro.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a Kotlin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kotlin/01_VariablesEntradaDatos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables y entrada de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kotlin/02_ElementosControl.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructuras de control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kotlin/03_FunCol.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funciones y colecciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kotlin/04_POO.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto myBookshelf
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyecto myBookshelf
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="01_Fase1_Proyecto_MyBookshelf.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fase 1: Creación del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fase 2: Arquitectura MVVM
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="02_Fase2_Proyecto_MyBookshelf.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fase 2: Arquitectura MVVM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-identificar-que-hay-que-cambiar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Identificar qué hay que cambiar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Identificar qué hay que cambiar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-relacionar-mvvm-con-las-capas-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Relacionar MVVM con las capas del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-preparar-las-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Preparar las dependencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-migrar-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Migrar Login
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Migrar Login">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-crear-el-estado-y-el-viewmodel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Crear el estado y el ViewModel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-conectar-los-campos-con-el-estado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Conectar los campos con el estado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-separar-dominio-y-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Separar dominio y datos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Separar dominio y datos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-mover-el-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Mover el modelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-trasladar-los-datos-de-ejemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Trasladar los datos de ejemplo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-definir-el-contrato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Definir el contrato
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-implementar-el-repositorio-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4. Implementar el repositorio local
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-adaptar-home-e-inyectar-el-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adaptar Home e inyectar el repositorio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Adaptar Home e inyectar el repositorio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-publicar-la-pestana-y-los-libros-visibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Publicar la pestaña y los libros visibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-probar-home-antes-de-migrar-el-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Probar Home antes de migrar el editor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-migrar-el-alta-y-la-edicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Migrar el alta y la edición
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Migrar el alta y la edición">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-disenar-el-borrador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Diseñar el borrador
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-sustituir-los-estados-locales-del-formulario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Sustituir los estados locales del formulario
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-conectar-los-tres-viewmodels-con-navigation-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Conectar los tres ViewModels con Navigation 3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Conectar los tres ViewModels con Navigation 3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-entender-cuanto-dura-cada-estado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Entender cuánto dura cada estado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-revisar-los-archivos-que-se-conservan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Revisar los archivos que se conservan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verificar-la-migracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verificar la migración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Verificar la migración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagnostico-de-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnóstico de errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprobacion-razonada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobación razonada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 01. Análisis de tecnologías para aplicaciones en dispositivos móviles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 01. Análisis de tecnologías para aplicaciones en dispositivos móviles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut01/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut01/01_TecnologiasMoviles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Tecnologías móviles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut01/02_IntroAndroid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Introducción a Android
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut01/03_FundamentosAPP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03. Fundamentos de una aplicación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut01/04_RecursosAPP.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04. Recursos de una aplicación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut01/05_ClaseR.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05. La clase R
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut01/06_EstructuraProyecto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06. Estructura de un proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut01/07_Permisos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07. Permisos en Android
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 02. Elementos básicos de una aplicación e interfaz de usuario para dispositivos móviles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 02. Elementos básicos de una aplicación e interfaz de usuario para dispositivos móviles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/01_ElementosBasicos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Elementos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/02_CicloVidaAplicacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Ciclo de vida de una aplicación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/03_CicloVidaActivity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03. Ciclo de vida de una Actividad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/04_DisenyoIU.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04. Diseño de la IU
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/05_ElementosBasicos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05. Elementos básicos de la IU
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/06_DiferentesConfiguraciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06. Adaptando configuraciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/07_JetpackCompose.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07. Jetpack Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut02/08_ControlesBasicos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08. Controles básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 03. Introducción al desarrollo de aplicaciones multiplataforma
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 03. Introducción al desarrollo de aplicaciones multiplataforma
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut03/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut03/01_ManejoListas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Manejo de listas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut03/02_Adaptadores.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Adaptadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut03/03_CreacionListas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03. Creación de listas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut03/04_SistemasNotificacion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04. Sistemas de notificiaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut03/05_MaterialDesign.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05. Material Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 04. Profundización en el desarrollo de aplicaciones multiplataforma
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 04. Profundización en el desarrollo de aplicaciones multiplataforma
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut04/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 04
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut04/01_Funciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Funciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut04/02_PurasImpuras.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Funciones puras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut04/03_Arrays.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03. Arrays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut04/04_POO.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04. POO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut04/05_Herencia.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05. Herencia
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut04/06_Interfaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 05. Patrones de arquitectura de diseño en aplicaciones para dispositivos móviles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 05. Patrones de arquitectura de diseño en aplicaciones para dispositivos móviles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut05/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 05
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut05/01_Arquitecturas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Arquitecturas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut05/02_Lambda.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. Lambda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut05/03_Corrutinas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03. Corrutinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut05/04_ArquitecturasAndroid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04. Arquitecturas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut05/05_MVVM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05. MVVM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9">
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 06. Almacenamiento de datos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 06. Almacenamiento de datos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut06/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 06
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut06/01_AlmacenamientoDatos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01. Almacenamiento de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut06/02_SharedPreferences.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02. SharedPreferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut06/03_MemoriaInterna.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03. Memoria interna
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut06/04_MemoriaSD.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04. Memoria SD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut06/05_SQLite.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05. Bases de datos SQLite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut/ut06/06_Room.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06. Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="mybookshelf-fase-2-migracion-a-mvvm">MyBookshelf · Fase 2. Migración a MVVM<a class="headerlink" href="#mybookshelf-fase-2-migracion-a-mvvm" title="Permanent link">¶</a></h1>
+<p>Abre el proyecto <strong>MyBookshelf</strong> de la fase 1 en Android Studio. Trabajarás en el mismo módulo <code>app</code>, dentro de <code>com.pmdm.mybookshelf</code>. Al terminar, cada pantalla tendrá un ViewModel y podrás cambiar el origen de los libros sin reescribir la cuadrícula.</p>
+<h2 id="1-identificar-que-hay-que-cambiar">1. Identificar qué hay que cambiar<a class="headerlink" href="#1-identificar-que-hay-que-cambiar" title="Permanent link">¶</a></h2>
+<p>Ejecuta la aplicación. Entra con <code>ana@ejemplo.es</code> y una contraseña de prueba de ocho caracteres. Abre <strong>Favoritos</strong>, edita <strong>Los Diablos</strong>, desmarca <strong>Favorito</strong> y cancela. El libro debe seguir ahí. Repite la operación y guarda. Ahora debe desaparecer de Favoritos y seguir en Todos.</p>
+<p>Ese recorrido permite distinguir tres datos que suelen confundirse. El <strong>catálogo</strong> contiene todos los libros guardados. La <strong>lista visible</strong> resulta de aplicar una pestaña al catálogo. El <strong>borrador</strong> contiene lo que estás escribiendo. Si modificar el borrador cambiase el catálogo de inmediato, cancelar dejaría de funcionar.</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>En la fase 1</th>
+<th>En esta fase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login</td>
+<td>La pantalla guarda y valida los campos</td>
+<td><code>LoginViewModel</code> publica los valores y la validez</td>
+</tr>
+<tr>
+<td>Home</td>
+<td>Ya tiene un ViewModel que construye un repositorio concreto</td>
+<td>Recibe una interfaz por constructor y publica el filtro y la lista juntos</td>
+</tr>
+<tr>
+<td>AddEdit</td>
+<td>Cada campo tiene su propio <code>rememberSaveable</code></td>
+<td><code>AddEditViewModel</code> gestiona un borrador y valida el año</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td><code>Book.kt</code> también contiene los 16 ejemplos</td>
+<td>El modelo pasa a dominio y los ejemplos a datos locales</td>
+</tr>
+<tr>
+<td>Navegación</td>
+<td>La ruta transporta un ID opcional</td>
+<td>Se mantiene el ID y se delimita la vida del editor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-relacionar-mvvm-con-las-capas-del-proyecto">1.1. Relacionar MVVM con las capas del proyecto<a class="headerlink" href="#11-relacionar-mvvm-con-las-capas-del-proyecto" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Model</strong> agrupa aquí el modelo de dominio, el contrato de acceso a los libros y su implementación local.</li>
+<li><strong>View</strong> son las funciones de Compose que muestran el estado y comunican acciones. La navegación conecta esas funciones con sus ViewModels.</li>
+<li><strong>ViewModel</strong> recibe las acciones, aplica las reglas de la pantalla y publica el nuevo estado. Desconoce los botones, el teclado y la pila de navegación.</li>
+</ul>
+<p>Sigue el recorrido de una pulsación en <strong>Favoritos</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Responsable</th>
+<th>Operación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>HomeNavigationBar</code></td>
+<td>Emite <code>onSelect(1)</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>HomeViewModel</code></td>
+<td>Ejecuta <code>select(1)</code> y solicita el catálogo</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>LocalBooksRepository</code></td>
+<td>Devuelve la lista completa</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>HomeViewModel</code></td>
+<td>Filtra por <code>fav</code> y publica <code>HomeUiState(1, visible)</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Compose</td>
+<td>Actualiza la pestaña y las tarjetas que dependen del estado</td>
+</tr>
+</tbody>
+</table>
+<p>Este recorrido se llama <strong>flujo unidireccional de datos</strong>. La vista envía eventos y recibe estado. La vista tampoco necesita saber si los libros proceden de una lista, una base de datos o una API.</p>
+<h2 id="2-preparar-las-dependencias">2. Preparar las dependencias<a class="headerlink" href="#2-preparar-las-dependencias" title="Permanent link">¶</a></h2>
+<p>Abre <strong>gradle/libs.versions.toml</strong>. Añade cada línea a la sección indicada. Si ya existe el encabezado, escribe solo las claves que falten. Usamos Lifecycle 2.10.0, como en la fase 1, y dejamos que el BOM de Compose de la plantilla gestione la versión de <code>runtime-livedata</code>.</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos="1 "></span><span class="k">[versions]</span>
+</span><span id="__span-0-2"><span class="linenos" data-linenos="2 "></span><span class="n">lifecycleRuntimeKtx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2.10.0"</span>
+</span><span id="__span-0-3"><span class="linenos" data-linenos="3 "></span>
+</span><span id="__span-0-4"><span class="linenos" data-linenos="4 "></span><span class="k">[libraries]</span>
+</span><span id="__span-0-5"><span class="linenos" data-linenos="5 "></span><span class="n">androidx-compose-runtime-livedata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.compose.runtime:runtime-livedata"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-6"><span class="linenos" data-linenos="6 "></span><span class="n">androidx-lifecycle-livedata-core</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.lifecycle:lifecycle-livedata-core"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"lifecycleRuntimeKtx"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-0-7"><span class="linenos" data-linenos="7 "></span><span class="n">androidx-lifecycle-viewmodel-navigation3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">module</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"androidx.lifecycle:lifecycle-viewmodel-navigation3"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="n">ref</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"lifecycleRuntimeKtx"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>En <strong>app/build.gradle.kts</strong>, conserva las dependencias de Navigation 3, <code>lifecycle-viewmodel-compose</code>, Material 3 y el complemento de serialización. Comprueba que <code>dependencies</code> contiene <code>implementation(platform(libs.androidx.compose.bom))</code>. Dentro del mismo bloque añade lo siguiente.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos="1 "></span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">runtime</span><span class="p">.</span><span class="na">livedata</span><span class="p">)</span>
+</span><span id="__span-1-2"><span class="linenos" data-linenos="2 "></span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">livedata</span><span class="p">.</span><span class="na">core</span><span class="p">)</span>
+</span><span id="__span-1-3"><span class="linenos" data-linenos="3 "></span><span class="n">implementation</span><span class="p">(</span><span class="n">libs</span><span class="p">.</span><span class="na">androidx</span><span class="p">.</span><span class="na">lifecycle</span><span class="p">.</span><span class="na">viewmodel</span><span class="p">.</span><span class="na">navigation3</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Si tu proyecto prescinde del BOM, añade <code>version = "1.11.1"</code> dentro de las llaves de la entrada <code>androidx-compose-runtime-livedata</code>, después del módulo y separado por una coma, siguiendo la versión del PDF.</p>
+<p>Pulsa <strong>Sync Now</strong>. La primera biblioteca permite observar LiveData desde Compose. La segunda aporta los tipos de LiveData. La tercera permite asociar un ViewModel a una entrada de Navigation 3.</p>
+<p><strong>Control de compilación.</strong> Ejecuta la fase 1 antes de modificar las clases. En los pasos siguientes sustituye los archivos indicados en lugar de añadir una segunda definición. Las rutas de Kotlin son relativas a <code>app/src/main/java/com/pmdm/mybookshelf/</code> o al directorio equivalente de Kotlin.</p>
+<h2 id="3-migrar-login">3. Migrar Login<a class="headerlink" href="#3-migrar-login" title="Permanent link">¶</a></h2>
+<h3 id="31-crear-el-estado-y-el-viewmodel">3.1. Crear el estado y el ViewModel<a class="headerlink" href="#31-crear-el-estado-y-el-viewmodel" title="Permanent link">¶</a></h3>
+<p>Crea <strong>screens/login/LoginViewModel.kt</strong>. Agrupa el correo y la contraseña en una sola instancia de <code>LoginUiState</code>. La propiedad calculada <code>isLoginEnable</code> cumple la función del booleano observable del PDF. Al derivarla de los dos campos evitamos que el botón quede habilitado con datos incorrectos.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos=" 1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.login</span>
+</span><span id="__span-2-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-2-3"><span class="linenos" data-linenos=" 3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">android.util.Patterns</span>
+</span><span id="__span-2-4"><span class="linenos" data-linenos=" 4 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.LiveData</span>
+</span><span id="__span-2-5"><span class="linenos" data-linenos=" 5 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.MutableLiveData</span>
+</span><span id="__span-2-6"><span class="linenos" data-linenos=" 6 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.ViewModel</span>
+</span><span id="__span-2-7"><span class="linenos" data-linenos=" 7 "></span>
+</span><span id="__span-2-8"><span class="linenos" data-linenos=" 8 "></span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">LoginUiState</span><span class="p">(</span>
+</span><span id="__span-2-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">userName</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+</span><span id="__span-2-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">password</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span>
+</span><span id="__span-2-11"><span class="linenos" data-linenos="11 "></span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isLoginEnable</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span>
+</span><span id="__span-2-13"><span class="linenos" data-linenos="13 "></span><span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Patterns</span><span class="p">.</span><span class="na">EMAIL_ADDRESS</span><span class="p">.</span><span class="na">matcher</span><span class="p">(</span><span class="n">userName</span><span class="p">.</span><span class="na">trim</span><span class="p">()).</span><span class="na">matches</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+</span><span id="__span-2-14"><span class="linenos" data-linenos="14 "></span><span class="w">            </span><span class="n">password</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">8</span>
+</span><span id="__span-2-15"><span class="linenos" data-linenos="15 "></span><span class="p">}</span>
+</span><span id="__span-2-16"><span class="linenos" data-linenos="16 "></span>
+</span><span id="__span-2-17"><span class="linenos" data-linenos="17 "></span><span class="kd">class</span><span class="w"> </span><span class="nc">LoginViewModel</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_uiState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableLiveData</span><span class="p">(</span><span class="n">LoginUiState</span><span class="p">())</span>
+</span><span id="__span-2-19"><span class="linenos" data-linenos="19 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uiState</span><span class="p">:</span><span class="w"> </span><span class="n">LiveData</span><span class="o">&lt;</span><span class="n">LoginUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_uiState</span>
+</span><span id="__span-2-20"><span class="linenos" data-linenos="20 "></span>
+</span><span id="__span-2-21"><span class="linenos" data-linenos="21 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onLoginChange</span><span class="p">(</span><span class="n">userName</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-22"><span class="linenos" data-linenos="22 "></span><span class="w">        </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LoginUiState</span><span class="p">(</span><span class="n">userName</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">)</span>
+</span><span id="__span-2-23"><span class="linenos" data-linenos="23 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-2-24"><span class="linenos" data-linenos="24 "></span>
+</span><span id="__span-2-25"><span class="linenos" data-linenos="25 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">clearPassword</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-26"><span class="linenos" data-linenos="26 "></span><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+</span><span id="__span-2-27"><span class="linenos" data-linenos="27 "></span><span class="w">        </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">)</span>
+</span><span id="__span-2-28"><span class="linenos" data-linenos="28 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-2-29"><span class="linenos" data-linenos="29 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>_uiState</code> y <code>uiState</code> apuntan al mismo objeto. Dentro del ViewModel podemos escribir en <code>.value</code>. La pantalla solo recibe el tipo de lectura. El prefijo <code>_</code> distingue la propiedad privada. La protección la proporcionan <code>private</code> y el tipo público.</p>
+<p>El operador <code>&amp;&amp;</code> exige que se cumplan ambas condiciones. Aplicamos <code>trim()</code> al correo y respetamos todos los caracteres de la contraseña. Esta validación comprueba el formato. La práctica carece de un servicio que autentique al usuario.</p>
+<h3 id="32-conectar-los-campos-con-el-estado">3.2. Conectar los campos con el estado<a class="headerlink" href="#32-conectar-los-campos-con-el-estado" title="Permanent link">¶</a></h3>
+<p>Conserva <strong>screens/login/LoginBody.kt</strong>. Sus funciones <code>UserName</code> y <code>Password</code> ya reciben un valor y una acción. La visibilidad de la contraseña sigue en <code>remember</code> dentro del campo porque solo afecta a su presentación.</p>
+<p>Sustituye <strong>screens/login/LoginScreen.kt</strong>. Coloca el parámetro <code>doLogin</code> al final para conservar la llamada con lambda de la fase 1.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos=" 1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.login</span>
+</span><span id="__span-3-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-3-3"><span class="linenos" data-linenos=" 3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.*</span>
+</span><span id="__span-3-4"><span class="linenos" data-linenos=" 4 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.rememberScrollState</span>
+</span><span id="__span-3-5"><span class="linenos" data-linenos=" 5 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.verticalScroll</span>
+</span><span id="__span-3-6"><span class="linenos" data-linenos=" 6 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.*</span>
+</span><span id="__span-3-7"><span class="linenos" data-linenos=" 7 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+</span><span id="__span-3-8"><span class="linenos" data-linenos=" 8 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.getValue</span>
+</span><span id="__span-3-9"><span class="linenos" data-linenos=" 9 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.livedata.observeAsState</span>
+</span><span id="__span-3-10"><span class="linenos" data-linenos="10 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+</span><span id="__span-3-11"><span class="linenos" data-linenos="11 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.unit.dp</span>
+</span><span id="__span-3-12"><span class="linenos" data-linenos="12 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.viewmodel.compose.viewModel</span>
+</span><span id="__span-3-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-3-14"><span class="linenos" data-linenos="14 "></span><span class="nd">@Composable</span>
+</span><span id="__span-3-15"><span class="linenos" data-linenos="15 "></span><span class="kd">fun</span><span class="w"> </span><span class="nf">LoginScreen</span><span class="p">(</span>
+</span><span id="__span-3-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="n">loginViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">LoginViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">(),</span>
+</span><span id="__span-3-17"><span class="linenos" data-linenos="17 "></span><span class="w">    </span><span class="n">doLogin</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+</span><span id="__span-3-18"><span class="linenos" data-linenos="18 "></span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-19"><span class="linenos" data-linenos="19 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">loginViewModel</span><span class="p">.</span><span class="na">uiState</span><span class="p">.</span><span class="na">observeAsState</span><span class="p">(</span><span class="n">LoginUiState</span><span class="p">())</span>
+</span><span id="__span-3-20"><span class="linenos" data-linenos="20 "></span>
+</span><span id="__span-3-21"><span class="linenos" data-linenos="21 "></span><span class="w">    </span><span class="n">Column</span><span class="p">(</span>
+</span><span id="__span-3-22"><span class="linenos" data-linenos="22 "></span><span class="w">        </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">safeDrawingPadding</span><span class="p">().</span><span class="na">imePadding</span><span class="p">()</span>
+</span><span id="__span-3-23"><span class="linenos" data-linenos="23 "></span><span class="w">            </span><span class="p">.</span><span class="na">verticalScroll</span><span class="p">(</span><span class="n">rememberScrollState</span><span class="p">()).</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span>
+</span><span id="__span-3-24"><span class="linenos" data-linenos="24 "></span><span class="w">        </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">12.</span><span class="n">dp</span><span class="p">)</span>
+</span><span id="__span-3-25"><span class="linenos" data-linenos="25 "></span><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-26"><span class="linenos" data-linenos="26 "></span><span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Mi biblioteca"</span><span class="p">,</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineMedium</span><span class="p">)</span>
+</span><span id="__span-3-27"><span class="linenos" data-linenos="27 "></span><span class="w">        </span><span class="n">UserName</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">userName</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-3-28"><span class="linenos" data-linenos="28 "></span><span class="w">            </span><span class="n">loginViewModel</span><span class="p">.</span><span class="na">onLoginChange</span><span class="p">(</span><span class="n">email</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">password</span><span class="p">)</span>
+</span><span id="__span-3-29"><span class="linenos" data-linenos="29 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-30"><span class="linenos" data-linenos="30 "></span><span class="w">        </span><span class="n">Password</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">password</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">password</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-3-31"><span class="linenos" data-linenos="31 "></span><span class="w">            </span><span class="n">loginViewModel</span><span class="p">.</span><span class="na">onLoginChange</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">userName</span><span class="p">,</span><span class="w"> </span><span class="n">password</span><span class="p">)</span>
+</span><span id="__span-3-32"><span class="linenos" data-linenos="32 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-33"><span class="linenos" data-linenos="33 "></span><span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">"Introduce un correo válido y una contraseña de al menos 8 caracteres."</span><span class="p">)</span>
+</span><span id="__span-3-34"><span class="linenos" data-linenos="34 "></span><span class="w">        </span><span class="n">Button</span><span class="p">(</span>
+</span><span id="__span-3-35"><span class="linenos" data-linenos="35 "></span><span class="w">            </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">isLoginEnable</span><span class="p">,</span>
+</span><span id="__span-3-36"><span class="linenos" data-linenos="36 "></span><span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-37"><span class="linenos" data-linenos="37 "></span><span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">userName</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span>
+</span><span id="__span-3-38"><span class="linenos" data-linenos="38 "></span><span class="w">                </span><span class="n">loginViewModel</span><span class="p">.</span><span class="na">clearPassword</span><span class="p">()</span>
+</span><span id="__span-3-39"><span class="linenos" data-linenos="39 "></span><span class="w">                </span><span class="n">doLogin</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
+</span><span id="__span-3-40"><span class="linenos" data-linenos="40 "></span><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-3-41"><span class="linenos" data-linenos="41 "></span><span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-42"><span class="linenos" data-linenos="42 "></span><span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Entrar"</span><span class="p">)</span>
+</span><span id="__span-3-43"><span class="linenos" data-linenos="43 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-44"><span class="linenos" data-linenos="44 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-45"><span class="linenos" data-linenos="45 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>observeAsState</code> adapta LiveData a un estado de Compose. Con <code>by</code> leemos directamente el valor. Al cambiar el correo, el callback entrega el texto nuevo junto a la contraseña actual. El ViewModel publica otro estado y Compose puede recomponer las partes que lo leen. El botón consulta el valor calculado en cada actualización.</p>
+<p><strong>Prueba intermedia.</strong> Con el correo válido escribe siete caracteres y después el octavo. Borra la arroba y comprueba que el botón vuelve a desactivarse. Corrige el correo, gira el dispositivo y entra. Al volver desde Home, la contraseña estará vacía porque hemos llamado a <code>clearPassword()</code>.</p>
+<h2 id="4-separar-dominio-y-datos">4. Separar dominio y datos<a class="headerlink" href="#4-separar-dominio-y-datos" title="Permanent link">¶</a></h2>
+<p>Completa los pasos 4 y 5 juntos antes de volver a compilar. Durante el traslado habrá referencias temporales a la clase antigua.</p>
+<h3 id="41-mover-el-modelo">4.1. Mover el modelo<a class="headerlink" href="#41-mover-el-modelo" title="Permanent link">¶</a></h3>
+<p>Crea los paquetes <code>domain.model</code>, <code>domain.repository</code>, <code>data.local</code> y <code>data.repository</code> desde el paquete raíz con <strong>New → Package</strong>. Selecciona <strong>model/Book.kt</strong> y usa <strong>Refactor → Move</strong> para moverlo a <code>domain.model</code>. Acepta la actualización de referencias.</p>
+<p>Corta la función completa <code>getInitialBooks()</code> y resérvala para el paso siguiente. <strong>domain/model/Book.kt</strong> debe quedar así.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos=" 1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.model</span>
+</span><span id="__span-4-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-4-3"><span class="linenos" data-linenos=" 3 "></span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Book</span><span class="p">(</span>
+</span><span id="__span-4-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+</span><span id="__span-4-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">author</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+</span><span id="__span-4-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">year</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1900</span><span class="p">,</span>
+</span><span id="__span-4-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isbn</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+</span><span id="__span-4-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cover</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+</span><span id="__span-4-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">fav</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+</span><span id="__span-4-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">read</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+</span><span id="__span-4-11"><span class="linenos" data-linenos="11 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">UUID</span><span class="p">.</span><span class="na">randomUUID</span><span class="p">().</span><span class="na">toString</span><span class="p">()</span>
+</span><span id="__span-4-12"><span class="linenos" data-linenos="12 "></span><span class="p">)</span>
+</span></code></pre></div>
+<p>El identificador distingue dos ejemplares aunque tengan el mismo título. Al editar usaremos <code>copy()</code> para mantenerlo. Modificar el título de una ficha debe conservar su identidad.</p>
+<h3 id="42-trasladar-los-datos-de-ejemplo">4.2. Trasladar los datos de ejemplo<a class="headerlink" href="#42-trasladar-los-datos-de-ejemplo" title="Permanent link">¶</a></h3>
+<p>Crea <strong>data/local/InitialBooks.kt</strong>. Pega la función que acabas de cortar debajo del siguiente encabezado. Conserva los 16 constructores y el cierre de <code>listOf</code>.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-5-1"><span class="linenos" data-linenos="1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.data.local</span>
+</span><span id="__span-5-2"><span class="linenos" data-linenos="2 "></span>
+</span><span id="__span-5-3"><span class="linenos" data-linenos="3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.model.Book</span>
+</span></code></pre></div>
+<p>En <strong>screens/home/HomeContent.kt</strong> y <strong>screens/home/HomeUtils.kt</strong> comprueba que el import del modelo sea el siguiente. Conserva <code>filterBookList</code> y <code>getNameCleared</code> como estaban.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-6-1"><span class="linenos" data-linenos="1 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.model.Book</span>
+</span></code></pre></div>
+<h3 id="43-definir-el-contrato">4.3. Definir el contrato<a class="headerlink" href="#43-definir-el-contrato" title="Permanent link">¶</a></h3>
+<p>Crea <strong>domain/repository/BooksRepository.kt</strong>. La interfaz expresa las operaciones que necesita la aplicación. El PDF define la consulta del catálogo y aquí incorporamos también la escritura que ya funcionaba en la fase 1.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-7-1"><span class="linenos" data-linenos="1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.repository</span>
+</span><span id="__span-7-2"><span class="linenos" data-linenos="2 "></span>
+</span><span id="__span-7-3"><span class="linenos" data-linenos="3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.model.Book</span>
+</span><span id="__span-7-4"><span class="linenos" data-linenos="4 "></span>
+</span><span id="__span-7-5"><span class="linenos" data-linenos="5 "></span><span class="kd">interface</span><span class="w"> </span><span class="nc">BooksRepository</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-6"><span class="linenos" data-linenos="6 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">getAllBooks</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span>
+</span><span id="__span-7-7"><span class="linenos" data-linenos="7 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">book</span><span class="p">:</span><span class="w"> </span><span class="n">Book</span><span class="p">)</span>
+</span><span id="__span-7-8"><span class="linenos" data-linenos="8 "></span><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="44-implementar-el-repositorio-local">4.4. Implementar el repositorio local<a class="headerlink" href="#44-implementar-el-repositorio-local" title="Permanent link">¶</a></h3>
+<p>Mueve <strong>data/BooksRepository.kt</strong> a <code>data.repository</code>, renómbralo a <strong>LocalBooksRepository.kt</strong> y sustituye su contenido. Elimina cualquier import antiguo que Android Studio haya añadido al renombrar. Solo debe quedar una interfaz <code>BooksRepository</code> y una clase <code>LocalBooksRepository</code>.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-8-1"><span class="linenos" data-linenos=" 1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.data.repository</span>
+</span><span id="__span-8-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-8-3"><span class="linenos" data-linenos=" 3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.data.local.getInitialBooks</span>
+</span><span id="__span-8-4"><span class="linenos" data-linenos=" 4 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.model.Book</span>
+</span><span id="__span-8-5"><span class="linenos" data-linenos=" 5 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.repository.BooksRepository</span>
+</span><span id="__span-8-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-8-7"><span class="linenos" data-linenos=" 7 "></span><span class="kd">class</span><span class="w"> </span><span class="nc">LocalBooksRepository</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">BooksRepository</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">books</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getInitialBooks</span><span class="p">()</span>
+</span><span id="__span-8-9"><span class="linenos" data-linenos=" 9 "></span>
+</span><span id="__span-8-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">getAllBooks</span><span class="p">():</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">books</span>
+</span><span id="__span-8-11"><span class="linenos" data-linenos="11 "></span>
+</span><span id="__span-8-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">book</span><span class="p">:</span><span class="w"> </span><span class="n">Book</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-13"><span class="linenos" data-linenos="13 "></span><span class="w">        </span><span class="n">books</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">books</span><span class="p">.</span><span class="na">any</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-14"><span class="linenos" data-linenos="14 "></span><span class="w">            </span><span class="n">books</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-8-15"><span class="linenos" data-linenos="15 "></span><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-16"><span class="linenos" data-linenos="16 "></span><span class="w">            </span><span class="n">books</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">book</span>
+</span><span id="__span-8-17"><span class="linenos" data-linenos="17 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-8-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-8-19"><span class="linenos" data-linenos="19 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>override</code> indica que la clase cumple una operación del contrato. <code>any</code> busca una coincidencia. Si existe, <code>map</code> sustituye únicamente la ficha con ese ID. Si es un alta, <code>+</code> crea una lista con un elemento más.</p>
+<p><strong>Detalle importante.</strong> Inicializa <code>books</code> una sola vez por instancia. Si escribes <code>getAllBooks() = getInitialBooks()</code>, cada consulta reconstruirá los 16 libros con nuevos UUID y se perderán las modificaciones al cambiar de pestaña.</p>
+<h2 id="5-adaptar-home-e-inyectar-el-repositorio">5. Adaptar Home e inyectar el repositorio<a class="headerlink" href="#5-adaptar-home-e-inyectar-el-repositorio" title="Permanent link">¶</a></h2>
+<h3 id="51-publicar-la-pestana-y-los-libros-visibles">5.1. Publicar la pestaña y los libros visibles<a class="headerlink" href="#51-publicar-la-pestana-y-los-libros-visibles" title="Permanent link">¶</a></h3>
+<p>Sustituye <strong>screens/home/HomeViewModel.kt</strong>. Conserva los nombres de <code>HomeUiState</code>, <code>select</code>, <code>find</code> y <code>save</code> para reutilizar los componentes de la fase 1.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-9-1"><span class="linenos" data-linenos=" 1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.home</span>
+</span><span id="__span-9-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-9-3"><span class="linenos" data-linenos=" 3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.LiveData</span>
+</span><span id="__span-9-4"><span class="linenos" data-linenos=" 4 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.MutableLiveData</span>
+</span><span id="__span-9-5"><span class="linenos" data-linenos=" 5 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.ViewModel</span>
+</span><span id="__span-9-6"><span class="linenos" data-linenos=" 6 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.model.Book</span>
+</span><span id="__span-9-7"><span class="linenos" data-linenos=" 7 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.repository.BooksRepository</span>
+</span><span id="__span-9-8"><span class="linenos" data-linenos=" 8 "></span>
+</span><span id="__span-9-9"><span class="linenos" data-linenos=" 9 "></span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">HomeUiState</span><span class="p">(</span>
+</span><span id="__span-9-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">index</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+</span><span id="__span-9-11"><span class="linenos" data-linenos="11 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">visible</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">()</span>
+</span><span id="__span-9-12"><span class="linenos" data-linenos="12 "></span><span class="p">)</span>
+</span><span id="__span-9-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-9-14"><span class="linenos" data-linenos="14 "></span><span class="kd">class</span><span class="w"> </span><span class="nc">HomeViewModel</span><span class="p">(</span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">repository</span><span class="p">:</span><span class="w"> </span><span class="n">BooksRepository</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-15"><span class="linenos" data-linenos="15 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_uiState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableLiveData</span><span class="o">&lt;</span><span class="n">HomeUiState</span><span class="o">&gt;</span><span class="p">()</span>
+</span><span id="__span-9-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uiState</span><span class="p">:</span><span class="w"> </span><span class="n">LiveData</span><span class="o">&lt;</span><span class="n">HomeUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_uiState</span>
+</span><span id="__span-9-17"><span class="linenos" data-linenos="17 "></span>
+</span><span id="__span-9-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="k">init</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-19"><span class="linenos" data-linenos="19 "></span><span class="w">        </span><span class="n">select</span><span class="p">(</span><span class="m">0</span><span class="p">)</span>
+</span><span id="__span-9-20"><span class="linenos" data-linenos="20 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-9-21"><span class="linenos" data-linenos="21 "></span>
+</span><span id="__span-9-22"><span class="linenos" data-linenos="22 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">select</span><span class="p">(</span><span class="n">index</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-23"><span class="linenos" data-linenos="23 "></span><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repository</span><span class="p">.</span><span class="na">getAllBooks</span><span class="p">()</span>
+</span><span id="__span-9-24"><span class="linenos" data-linenos="24 "></span><span class="w">        </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HomeUiState</span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">filterBookList</span><span class="p">(</span><span class="n">all</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="p">))</span>
+</span><span id="__span-9-25"><span class="linenos" data-linenos="25 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-9-26"><span class="linenos" data-linenos="26 "></span>
+</span><span id="__span-9-27"><span class="linenos" data-linenos="27 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Book? </span><span class="o">=</span>
+</span><span id="__span-9-28"><span class="linenos" data-linenos="28 "></span><span class="w">        </span><span class="n">repository</span><span class="p">.</span><span class="na">getAllBooks</span><span class="p">().</span><span class="na">find</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-9-29"><span class="linenos" data-linenos="29 "></span>
+</span><span id="__span-9-30"><span class="linenos" data-linenos="30 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">book</span><span class="p">:</span><span class="w"> </span><span class="n">Book</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-31"><span class="linenos" data-linenos="31 "></span><span class="w">        </span><span class="n">repository</span><span class="p">.</span><span class="na">save</span><span class="p">(</span><span class="n">book</span><span class="p">)</span>
+</span><span id="__span-9-32"><span class="linenos" data-linenos="32 "></span><span class="w">        </span><span class="n">select</span><span class="p">(</span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="o">?.</span><span class="na">index</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+</span><span id="__span-9-33"><span class="linenos" data-linenos="33 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-9-34"><span class="linenos" data-linenos="34 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p><strong>Inyección por constructor</strong> significa que quien crea el ViewModel proporciona el objeto que necesita. El parámetro tiene el tipo de la interfaz. Para probar otras fuentes de datos podremos suministrar otra implementación de ese contrato.</p>
+<p>El bloque <code>init</code> se ejecuta al crear la instancia. El índice 0 muestra Todos, el 1 Favoritos y el 2 Leídos. En el PDF aparecen <code>_bookListFull</code>, <code>bookList</code> y <code>contentIndex</code>. Aquí el catálogo completo pertenece al repositorio y publicamos juntos <code>visible</code> e <code>index</code>. Así evitamos dos copias independientes del catálogo.</p>
+<p><strong>Por qué se filtra de nuevo al guardar.</strong> Si estás en Favoritos y desmarcas la casilla de un libro, el repositorio debe conservar la ficha. Al ejecutar <code>select(1)</code> con los datos actualizados, la ficha deja de cumplir la condición y sale de la cuadrícula.</p>
+<h3 id="52-probar-home-antes-de-migrar-el-editor">5.2. Probar Home antes de migrar el editor<a class="headerlink" href="#52-probar-home-antes-de-migrar-el-editor" title="Permanent link">¶</a></h3>
+<p>En <strong>navigation/NavigationWrapper.kt</strong>, elimina el import de <code>collectAsStateWithLifecycle</code> e incorpora estos dos.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-10-1"><span class="linenos" data-linenos="1 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.livedata.observeAsState</span>
+</span><span id="__span-10-2"><span class="linenos" data-linenos="2 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.data.repository.LocalBooksRepository</span>
+</span></code></pre></div>
+<p>Dentro de <code>NavigationWrapper</code>, sustituye únicamente las declaraciones antiguas de <code>vm</code> y <code>state</code> por estas. Mantén el resto de la función hasta el paso 7.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-11-1"><span class="linenos" data-linenos="1 "></span><span class="kd">val</span><span class="w"> </span><span class="nv">vm</span><span class="p">:</span><span class="w"> </span><span class="n">HomeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="n">HomeViewModel</span><span class="p">(</span><span class="n">LocalBooksRepository</span><span class="p">())</span>
+</span><span id="__span-11-3"><span class="linenos" data-linenos="3 "></span><span class="p">}</span>
+</span><span id="__span-11-4"><span class="linenos" data-linenos="4 "></span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">vm</span><span class="p">.</span><span class="na">uiState</span><span class="p">.</span><span class="na">observeAsState</span><span class="p">(</span><span class="n">HomeUiState</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Comprueba también el import de <code>Book</code> en el editor de la fase 1. Debe apuntar a <code>domain.model.Book</code>. Ejecuta la aplicación. En una sesión nueva debes ver <strong>16 libros en Todos, 3 en Favoritos y 3 en Leídos</strong>. Alterna entre pestañas y vuelve a Todos.</p>
+<p>La lambda de <code>viewModel { … }</code> proporciona el inicializador que se usa cuando hace falta crear la instancia. Si se recupera una instancia existente, conserva su repositorio. Crear el ViewModel directamente en el cuerpo de una función componible podría reiniciar el catálogo durante una recomposición.</p>
+<h2 id="6-migrar-el-alta-y-la-edicion">6. Migrar el alta y la edición<a class="headerlink" href="#6-migrar-el-alta-y-la-edicion" title="Permanent link">¶</a></h2>
+<h3 id="61-disenar-el-borrador">6.1. Diseñar el borrador<a class="headerlink" href="#61-disenar-el-borrador" title="Permanent link">¶</a></h3>
+<p>Crea <strong>screens/addedit/AddEditViewModel.kt</strong>. El PDF utiliza un libro, un indicador de alta y una función <code>updateBook</code>. Añadimos un texto para el año. Al borrar «2024» para escribir «1999», el campo pasa por una cadena vacía. Convertir esa cadena con <code>toInt()</code> provocaría una excepción.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-12-1"><span class="linenos" data-linenos=" 1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.addedit</span>
+</span><span id="__span-12-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-12-3"><span class="linenos" data-linenos=" 3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.LiveData</span>
+</span><span id="__span-12-4"><span class="linenos" data-linenos=" 4 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.MutableLiveData</span>
+</span><span id="__span-12-5"><span class="linenos" data-linenos=" 5 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.ViewModel</span>
+</span><span id="__span-12-6"><span class="linenos" data-linenos=" 6 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.model.Book</span>
+</span><span id="__span-12-7"><span class="linenos" data-linenos=" 7 "></span>
+</span><span id="__span-12-8"><span class="linenos" data-linenos=" 8 "></span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">AddEditUiState</span><span class="p">(</span>
+</span><span id="__span-12-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">book</span><span class="p">:</span><span class="w"> </span><span class="n">Book</span><span class="p">,</span>
+</span><span id="__span-12-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">newBook</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">,</span>
+</span><span id="__span-12-11"><span class="linenos" data-linenos="11 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">yearText</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span>
+</span><span id="__span-12-12"><span class="linenos" data-linenos="12 "></span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-13"><span class="linenos" data-linenos="13 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">canSave</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span>
+</span><span id="__span-12-14"><span class="linenos" data-linenos="14 "></span><span class="w">        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">title</span><span class="p">.</span><span class="na">isNotBlank</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">author</span><span class="p">.</span><span class="na">isNotBlank</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+</span><span id="__span-12-15"><span class="linenos" data-linenos="15 "></span><span class="w">            </span><span class="n">yearText</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span>
+</span><span id="__span-12-16"><span class="linenos" data-linenos="16 "></span><span class="p">}</span>
+</span><span id="__span-12-17"><span class="linenos" data-linenos="17 "></span>
+</span><span id="__span-12-18"><span class="linenos" data-linenos="18 "></span><span class="kd">class</span><span class="w"> </span><span class="nc">AddEditViewModel</span><span class="p">(</span><span class="n">original</span><span class="p">:</span><span class="w"> </span><span class="n">Book?)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ViewModel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-19"><span class="linenos" data-linenos="19 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">initial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AddEditUiState</span><span class="p">(</span>
+</span><span id="__span-12-20"><span class="linenos" data-linenos="20 "></span><span class="w">        </span><span class="n">book</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">Book</span><span class="p">(),</span>
+</span><span id="__span-12-21"><span class="linenos" data-linenos="21 "></span><span class="w">        </span><span class="n">newBook</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+</span><span id="__span-12-22"><span class="linenos" data-linenos="22 "></span><span class="w">        </span><span class="n">yearText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">original</span><span class="o">?.</span><span class="na">year</span><span class="o">?.</span><span class="na">toString</span><span class="p">().</span><span class="na">orEmpty</span><span class="p">()</span>
+</span><span id="__span-12-23"><span class="linenos" data-linenos="23 "></span><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-12-24"><span class="linenos" data-linenos="24 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">_uiState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MutableLiveData</span><span class="p">(</span><span class="n">initial</span><span class="p">)</span>
+</span><span id="__span-12-25"><span class="linenos" data-linenos="25 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uiState</span><span class="p">:</span><span class="w"> </span><span class="n">LiveData</span><span class="o">&lt;</span><span class="n">AddEditUiState</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_uiState</span>
+</span><span id="__span-12-26"><span class="linenos" data-linenos="26 "></span>
+</span><span id="__span-12-27"><span class="linenos" data-linenos="27 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">updateBook</span><span class="p">(</span><span class="n">change</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Book</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Book</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-28"><span class="linenos" data-linenos="28 "></span><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+</span><span id="__span-12-29"><span class="linenos" data-linenos="29 "></span><span class="w">        </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">book</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">change</span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">book</span><span class="p">))</span>
+</span><span id="__span-12-30"><span class="linenos" data-linenos="30 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-12-31"><span class="linenos" data-linenos="31 "></span>
+</span><span id="__span-12-32"><span class="linenos" data-linenos="32 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">updateYear</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-33"><span class="linenos" data-linenos="33 "></span><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+</span><span id="__span-12-34"><span class="linenos" data-linenos="34 "></span><span class="w">        </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">yearText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">)</span>
+</span><span id="__span-12-35"><span class="linenos" data-linenos="35 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-12-36"><span class="linenos" data-linenos="36 "></span>
+</span><span id="__span-12-37"><span class="linenos" data-linenos="37 "></span><span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">bookToSave</span><span class="p">():</span><span class="w"> </span><span class="n">Book? </span><span class="p">{</span>
+</span><span id="__span-12-38"><span class="linenos" data-linenos="38 "></span><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_uiState</span><span class="p">.</span><span class="na">value</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+</span><span id="__span-12-39"><span class="linenos" data-linenos="39 "></span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">state</span><span class="p">.</span><span class="na">canSave</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+</span><span id="__span-12-40"><span class="linenos" data-linenos="40 "></span><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">yearText</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span>
+</span><span id="__span-12-41"><span class="linenos" data-linenos="41 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">book</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span>
+</span><span id="__span-12-42"><span class="linenos" data-linenos="42 "></span><span class="w">            </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">book</span><span class="p">.</span><span class="na">title</span><span class="p">.</span><span class="na">trim</span><span class="p">(),</span>
+</span><span id="__span-12-43"><span class="linenos" data-linenos="43 "></span><span class="w">            </span><span class="n">author</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">book</span><span class="p">.</span><span class="na">author</span><span class="p">.</span><span class="na">trim</span><span class="p">(),</span>
+</span><span id="__span-12-44"><span class="linenos" data-linenos="44 "></span><span class="w">            </span><span class="n">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">year</span><span class="p">,</span>
+</span><span id="__span-12-45"><span class="linenos" data-linenos="45 "></span><span class="w">            </span><span class="n">isbn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">book</span><span class="p">.</span><span class="na">isbn</span><span class="p">.</span><span class="na">trim</span><span class="p">(),</span>
+</span><span id="__span-12-46"><span class="linenos" data-linenos="46 "></span><span class="w">            </span><span class="n">cover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">book</span><span class="p">.</span><span class="na">cover</span><span class="p">.</span><span class="na">trim</span><span class="p">()</span>
+</span><span id="__span-12-47"><span class="linenos" data-linenos="47 "></span><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-12-48"><span class="linenos" data-linenos="48 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-12-49"><span class="linenos" data-linenos="49 "></span><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li><code>original == null</code> identifica un alta. Si borras el título durante una edición, el formulario continúa en modo edición.</li>
+<li><code>original ?: Book()</code> genera un ID una sola vez cuando abres un alta.</li>
+<li><code>(Book) -&gt; Book</code> es el tipo de una función que recibe el libro actual y devuelve otro. Cada cambio usa el último valor disponible.</li>
+<li><code>state.copy</code> conserva el modo y el texto del año. La copia del libro conserva las propiedades que se omiten, incluido el ID.</li>
+<li><code>bookToSave()</code> reúne el borrador y el año validado. Hasta pulsar Guardar, el repositorio sigue intacto.</li>
+</ul>
+<h3 id="62-sustituir-los-estados-locales-del-formulario">6.2. Sustituir los estados locales del formulario<a class="headerlink" href="#62-sustituir-los-estados-locales-del-formulario" title="Permanent link">¶</a></h3>
+<p>Reemplaza <strong>screens/addedit/AddEditScreen.kt</strong>. Los campos editables pasan al ViewModel. El desplazamiento sigue en Compose. Añade el campo de portada del PDF, que faltaba en el formulario de la fase 1.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-13-1"><span class="linenos" data-linenos=" 1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.addedit</span>
+</span><span id="__span-13-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-13-3"><span class="linenos" data-linenos=" 3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.*</span>
+</span><span id="__span-13-4"><span class="linenos" data-linenos=" 4 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.rememberScrollState</span>
+</span><span id="__span-13-5"><span class="linenos" data-linenos=" 5 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.verticalScroll</span>
+</span><span id="__span-13-6"><span class="linenos" data-linenos=" 6 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.*</span>
+</span><span id="__span-13-7"><span class="linenos" data-linenos=" 7 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+</span><span id="__span-13-8"><span class="linenos" data-linenos=" 8 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.getValue</span>
+</span><span id="__span-13-9"><span class="linenos" data-linenos=" 9 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.livedata.observeAsState</span>
+</span><span id="__span-13-10"><span class="linenos" data-linenos="10 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+</span><span id="__span-13-11"><span class="linenos" data-linenos="11 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.unit.dp</span>
+</span><span id="__span-13-12"><span class="linenos" data-linenos="12 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.domain.model.Book</span>
+</span><span id="__span-13-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-13-14"><span class="linenos" data-linenos="14 "></span><span class="nd">@Composable</span>
+</span><span id="__span-13-15"><span class="linenos" data-linenos="15 "></span><span class="kd">fun</span><span class="w"> </span><span class="nf">AddEditScreen</span><span class="p">(</span>
+</span><span id="__span-13-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="n">addEditViewModel</span><span class="p">:</span><span class="w"> </span><span class="n">AddEditViewModel</span><span class="p">,</span>
+</span><span id="__span-13-17"><span class="linenos" data-linenos="17 "></span><span class="w">    </span><span class="n">onSave</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">Book</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+</span><span id="__span-13-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="n">onBack</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span>
+</span><span id="__span-13-19"><span class="linenos" data-linenos="19 "></span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-20"><span class="linenos" data-linenos="20 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">observed</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">addEditViewModel</span><span class="p">.</span><span class="na">uiState</span><span class="p">.</span><span class="na">observeAsState</span><span class="p">()</span>
+</span><span id="__span-13-21"><span class="linenos" data-linenos="21 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">observed</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+</span><span id="__span-13-22"><span class="linenos" data-linenos="22 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">book</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">book</span>
+</span><span id="__span-13-23"><span class="linenos" data-linenos="23 "></span>
+</span><span id="__span-13-24"><span class="linenos" data-linenos="24 "></span><span class="w">    </span><span class="n">Column</span><span class="p">(</span>
+</span><span id="__span-13-25"><span class="linenos" data-linenos="25 "></span><span class="w">        </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">safeDrawingPadding</span><span class="p">().</span><span class="na">imePadding</span><span class="p">()</span>
+</span><span id="__span-13-26"><span class="linenos" data-linenos="26 "></span><span class="w">            </span><span class="p">.</span><span class="na">verticalScroll</span><span class="p">(</span><span class="n">rememberScrollState</span><span class="p">()).</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+</span><span id="__span-13-27"><span class="linenos" data-linenos="27 "></span><span class="w">        </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">spacedBy</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">)</span>
+</span><span id="__span-13-28"><span class="linenos" data-linenos="28 "></span><span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-29"><span class="linenos" data-linenos="29 "></span><span class="w">        </span><span class="n">Text</span><span class="p">(</span>
+</span><span id="__span-13-30"><span class="linenos" data-linenos="30 "></span><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="na">newBook</span><span class="p">)</span><span class="w"> </span><span class="s">"Añadir libro"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">"Editar libro"</span><span class="p">,</span>
+</span><span id="__span-13-31"><span class="linenos" data-linenos="31 "></span><span class="w">            </span><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MaterialTheme</span><span class="p">.</span><span class="na">typography</span><span class="p">.</span><span class="na">headlineMedium</span>
+</span><span id="__span-13-32"><span class="linenos" data-linenos="32 "></span><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-13-33"><span class="linenos" data-linenos="33 "></span><span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+</span><span id="__span-13-34"><span class="linenos" data-linenos="34 "></span><span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">title</span><span class="p">,</span>
+</span><span id="__span-13-35"><span class="linenos" data-linenos="35 "></span><span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-13-36"><span class="linenos" data-linenos="36 "></span><span class="w">                </span><span class="n">addEditViewModel</span><span class="p">.</span><span class="na">updateBook</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-37"><span class="linenos" data-linenos="37 "></span><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-13-38"><span class="linenos" data-linenos="38 "></span><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Título"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-39"><span class="linenos" data-linenos="39 "></span><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-13-40"><span class="linenos" data-linenos="40 "></span><span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+</span><span id="__span-13-41"><span class="linenos" data-linenos="41 "></span><span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">author</span><span class="p">,</span>
+</span><span id="__span-13-42"><span class="linenos" data-linenos="42 "></span><span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-13-43"><span class="linenos" data-linenos="43 "></span><span class="w">                </span><span class="n">addEditViewModel</span><span class="p">.</span><span class="na">updateBook</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">author</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-44"><span class="linenos" data-linenos="44 "></span><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-13-45"><span class="linenos" data-linenos="45 "></span><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Autor del libro"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-46"><span class="linenos" data-linenos="46 "></span><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-13-47"><span class="linenos" data-linenos="47 "></span><span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+</span><span id="__span-13-48"><span class="linenos" data-linenos="48 "></span><span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">yearText</span><span class="p">,</span>
+</span><span id="__span-13-49"><span class="linenos" data-linenos="49 "></span><span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">addEditViewModel</span><span class="o">::</span><span class="n">updateYear</span><span class="p">,</span>
+</span><span id="__span-13-50"><span class="linenos" data-linenos="50 "></span><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Año"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-13-51"><span class="linenos" data-linenos="51 "></span><span class="w">            </span><span class="n">singleLine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-13-52"><span class="linenos" data-linenos="52 "></span><span class="w">            </span><span class="n">isError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">yearText</span><span class="p">.</span><span class="na">isNotEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">yearText</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+</span><span id="__span-13-53"><span class="linenos" data-linenos="53 "></span><span class="w">            </span><span class="n">supportingText</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Introduce un número entero"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-54"><span class="linenos" data-linenos="54 "></span><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-13-55"><span class="linenos" data-linenos="55 "></span><span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+</span><span id="__span-13-56"><span class="linenos" data-linenos="56 "></span><span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">isbn</span><span class="p">,</span>
+</span><span id="__span-13-57"><span class="linenos" data-linenos="57 "></span><span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-13-58"><span class="linenos" data-linenos="58 "></span><span class="w">                </span><span class="n">addEditViewModel</span><span class="p">.</span><span class="na">updateBook</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">isbn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-59"><span class="linenos" data-linenos="59 "></span><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-13-60"><span class="linenos" data-linenos="60 "></span><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"ISBN"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-61"><span class="linenos" data-linenos="61 "></span><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-13-62"><span class="linenos" data-linenos="62 "></span><span class="w">        </span><span class="n">OutlinedTextField</span><span class="p">(</span>
+</span><span id="__span-13-63"><span class="linenos" data-linenos="63 "></span><span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">cover</span><span class="p">,</span>
+</span><span id="__span-13-64"><span class="linenos" data-linenos="64 "></span><span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-13-65"><span class="linenos" data-linenos="65 "></span><span class="w">                </span><span class="n">addEditViewModel</span><span class="p">.</span><span class="na">updateBook</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">cover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-66"><span class="linenos" data-linenos="66 "></span><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-13-67"><span class="linenos" data-linenos="67 "></span><span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Portada en drawable, sin extensión"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-68"><span class="linenos" data-linenos="68 "></span><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-13-69"><span class="linenos" data-linenos="69 "></span><span class="w">        </span><span class="n">Row</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-70"><span class="linenos" data-linenos="70 "></span><span class="w">            </span><span class="n">Checkbox</span><span class="p">(</span><span class="n">checked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">fav</span><span class="p">,</span><span class="w"> </span><span class="n">onCheckedChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">checked</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-13-71"><span class="linenos" data-linenos="71 "></span><span class="w">                </span><span class="n">addEditViewModel</span><span class="p">.</span><span class="na">updateBook</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">fav</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">checked</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-72"><span class="linenos" data-linenos="72 "></span><span class="w">            </span><span class="p">})</span>
+</span><span id="__span-13-73"><span class="linenos" data-linenos="73 "></span><span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Favorito"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">))</span>
+</span><span id="__span-13-74"><span class="linenos" data-linenos="74 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-13-75"><span class="linenos" data-linenos="75 "></span><span class="w">        </span><span class="n">Row</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-76"><span class="linenos" data-linenos="76 "></span><span class="w">            </span><span class="n">Checkbox</span><span class="p">(</span><span class="n">checked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">book</span><span class="p">.</span><span class="na">read</span><span class="p">,</span><span class="w"> </span><span class="n">onCheckedChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">checked</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-13-77"><span class="linenos" data-linenos="77 "></span><span class="w">                </span><span class="n">addEditViewModel</span><span class="p">.</span><span class="na">updateBook</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">checked</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-78"><span class="linenos" data-linenos="78 "></span><span class="w">            </span><span class="p">})</span>
+</span><span id="__span-13-79"><span class="linenos" data-linenos="79 "></span><span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Leído"</span><span class="p">,</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">ui</span><span class="p">.</span><span class="na">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">))</span>
+</span><span id="__span-13-80"><span class="linenos" data-linenos="80 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-13-81"><span class="linenos" data-linenos="81 "></span><span class="w">        </span><span class="n">Button</span><span class="p">(</span>
+</span><span id="__span-13-82"><span class="linenos" data-linenos="82 "></span><span class="w">            </span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="na">canSave</span><span class="p">,</span>
+</span><span id="__span-13-83"><span class="linenos" data-linenos="83 "></span><span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">addEditViewModel</span><span class="p">.</span><span class="na">bookToSave</span><span class="p">()</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">onSave</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-84"><span class="linenos" data-linenos="84 "></span><span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-85"><span class="linenos" data-linenos="85 "></span><span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">"Guardar"</span><span class="p">)</span>
+</span><span id="__span-13-86"><span class="linenos" data-linenos="86 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-13-87"><span class="linenos" data-linenos="87 "></span><span class="w">        </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onBack</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Cancelar"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-13-88"><span class="linenos" data-linenos="88 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-13-89"><span class="linenos" data-linenos="89 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p>Lee el cambio de título desde fuera hacia dentro. <code>text</code> contiene lo escrito. El parámetro implícito <code>it</code> de la segunda lambda representa el libro actual. <code>it.copy(title = text)</code> genera la ficha modificada y el ViewModel la publica. El campo vuelve a leer <code>book.title</code>.</p>
+<p>Como en la fase 1, la portada corresponde a un recurso local, por ejemplo <code>los_diablos</code> si existe <code>res/drawable/los_diablos.png</code>. El ISBN se conserva como texto para admitir guiones y ceros iniciales.</p>
+<p><strong>Antes de ejecutar</strong>, actualiza la llamada de navegación. El primer argumento de <code>AddEditScreen</code> ahora es un ViewModel.</p>
+<h2 id="7-conectar-los-tres-viewmodels-con-navigation-3">7. Conectar los tres ViewModels con Navigation 3<a class="headerlink" href="#7-conectar-los-tres-viewmodels-con-navigation-3" title="Permanent link">¶</a></h2>
+<p>Conserva <strong>navigation/Routes.kt</strong>. <code>Routes.AddEdit()</code> abre un alta y <code>Routes.AddEdit(id)</code> abre una edición. Sustituye <strong>navigation/NavigationWrapper.kt</strong> completo, incluido el cambio provisional del paso 5.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-14-1"><span class="linenos" data-linenos=" 1 "></span><span class="k">package</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.navigation</span>
+</span><span id="__span-14-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-14-3"><span class="linenos" data-linenos=" 3 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.*</span>
+</span><span id="__span-14-4"><span class="linenos" data-linenos=" 4 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+</span><span id="__span-14-5"><span class="linenos" data-linenos=" 5 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.getValue</span>
+</span><span id="__span-14-6"><span class="linenos" data-linenos=" 6 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.livedata.observeAsState</span>
+</span><span id="__span-14-7"><span class="linenos" data-linenos=" 7 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.viewmodel.compose.viewModel</span>
+</span><span id="__span-14-8"><span class="linenos" data-linenos=" 8 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator</span>
+</span><span id="__span-14-9"><span class="linenos" data-linenos=" 9 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.navigation3.runtime.entryProvider</span>
+</span><span id="__span-14-10"><span class="linenos" data-linenos="10 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.navigation3.runtime.rememberNavBackStack</span>
+</span><span id="__span-14-11"><span class="linenos" data-linenos="11 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator</span>
+</span><span id="__span-14-12"><span class="linenos" data-linenos="12 "></span><span class="k">import</span><span class="w"> </span><span class="nn">androidx.navigation3.ui.NavDisplay</span>
+</span><span id="__span-14-13"><span class="linenos" data-linenos="13 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.data.repository.LocalBooksRepository</span>
+</span><span id="__span-14-14"><span class="linenos" data-linenos="14 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.addedit.AddEditScreen</span>
+</span><span id="__span-14-15"><span class="linenos" data-linenos="15 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.addedit.AddEditViewModel</span>
+</span><span id="__span-14-16"><span class="linenos" data-linenos="16 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.home.*</span>
+</span><span id="__span-14-17"><span class="linenos" data-linenos="17 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.login.LoginScreen</span>
+</span><span id="__span-14-18"><span class="linenos" data-linenos="18 "></span><span class="k">import</span><span class="w"> </span><span class="nn">com.pmdm.mybookshelf.screens.login.LoginViewModel</span>
+</span><span id="__span-14-19"><span class="linenos" data-linenos="19 "></span>
+</span><span id="__span-14-20"><span class="linenos" data-linenos="20 "></span><span class="nd">@Composable</span>
+</span><span id="__span-14-21"><span class="linenos" data-linenos="21 "></span><span class="kd">fun</span><span class="w"> </span><span class="nf">NavigationWrapper</span><span class="p">(</span><span class="n">onSettings</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-22"><span class="linenos" data-linenos="22 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">stack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberNavBackStack</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">Login</span><span class="p">)</span>
+</span><span id="__span-14-23"><span class="linenos" data-linenos="23 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">homeVm</span><span class="p">:</span><span class="w"> </span><span class="n">HomeViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-24"><span class="linenos" data-linenos="24 "></span><span class="w">        </span><span class="n">HomeViewModel</span><span class="p">(</span><span class="n">LocalBooksRepository</span><span class="p">())</span>
+</span><span id="__span-14-25"><span class="linenos" data-linenos="25 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-14-26"><span class="linenos" data-linenos="26 "></span><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">back</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-27"><span class="linenos" data-linenos="27 "></span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stack</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="n">stack</span><span class="p">.</span><span class="na">removeAt</span><span class="p">(</span><span class="n">stack</span><span class="p">.</span><span class="na">lastIndex</span><span class="p">)</span>
+</span><span id="__span-14-28"><span class="linenos" data-linenos="28 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-14-29"><span class="linenos" data-linenos="29 "></span>
+</span><span id="__span-14-30"><span class="linenos" data-linenos="30 "></span><span class="w">    </span><span class="n">NavDisplay</span><span class="p">(</span>
+</span><span id="__span-14-31"><span class="linenos" data-linenos="31 "></span><span class="w">        </span><span class="n">backStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stack</span><span class="p">,</span>
+</span><span id="__span-14-32"><span class="linenos" data-linenos="32 "></span><span class="w">        </span><span class="n">onBack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">back</span><span class="p">,</span>
+</span><span id="__span-14-33"><span class="linenos" data-linenos="33 "></span><span class="w">        </span><span class="n">entryDecorators</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+</span><span id="__span-14-34"><span class="linenos" data-linenos="34 "></span><span class="w">            </span><span class="n">rememberSaveableStateHolderNavEntryDecorator</span><span class="p">(),</span>
+</span><span id="__span-14-35"><span class="linenos" data-linenos="35 "></span><span class="w">            </span><span class="n">rememberViewModelStoreNavEntryDecorator</span><span class="p">()</span>
+</span><span id="__span-14-36"><span class="linenos" data-linenos="36 "></span><span class="w">        </span><span class="p">),</span>
+</span><span id="__span-14-37"><span class="linenos" data-linenos="37 "></span><span class="w">        </span><span class="n">entryProvider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">entryProvider</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-38"><span class="linenos" data-linenos="38 "></span><span class="w">            </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">Routes</span><span class="p">.</span><span class="na">Login</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-39"><span class="linenos" data-linenos="39 "></span><span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">loginVm</span><span class="p">:</span><span class="w"> </span><span class="n">LoginViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="p">()</span>
+</span><span id="__span-14-40"><span class="linenos" data-linenos="40 "></span><span class="w">                </span><span class="n">LoginScreen</span><span class="p">(</span><span class="n">loginVm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-14-41"><span class="linenos" data-linenos="41 "></span><span class="w">                    </span><span class="n">stack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">Home</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+</span><span id="__span-14-42"><span class="linenos" data-linenos="42 "></span><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-14-43"><span class="linenos" data-linenos="43 "></span><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-14-44"><span class="linenos" data-linenos="44 "></span><span class="w">            </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">Routes</span><span class="p">.</span><span class="na">Home</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-14-45"><span class="linenos" data-linenos="45 "></span><span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">homeVm</span><span class="p">.</span><span class="na">uiState</span><span class="p">.</span><span class="na">observeAsState</span><span class="p">(</span><span class="n">HomeUiState</span><span class="p">())</span>
+</span><span id="__span-14-46"><span class="linenos" data-linenos="46 "></span><span class="w">                </span><span class="n">HomeScreen</span><span class="p">(</span>
+</span><span id="__span-14-47"><span class="linenos" data-linenos="47 "></span><span class="w">                    </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">name</span><span class="p">,</span>
+</span><span id="__span-14-48"><span class="linenos" data-linenos="48 "></span><span class="w">                    </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="p">,</span>
+</span><span id="__span-14-49"><span class="linenos" data-linenos="49 "></span><span class="w">                    </span><span class="n">onSelect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">homeVm</span><span class="o">::</span><span class="n">select</span><span class="p">,</span>
+</span><span id="__span-14-50"><span class="linenos" data-linenos="50 "></span><span class="w">                    </span><span class="n">onBack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">back</span><span class="p">,</span>
+</span><span id="__span-14-51"><span class="linenos" data-linenos="51 "></span><span class="w">                    </span><span class="n">onAdd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">stack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">AddEdit</span><span class="p">())</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-14-52"><span class="linenos" data-linenos="52 "></span><span class="w">                    </span><span class="n">onEdit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">stack</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">Routes</span><span class="p">.</span><span class="na">AddEdit</span><span class="p">(</span><span class="n">id</span><span class="p">))</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-14-53"><span class="linenos" data-linenos="53 "></span><span class="w">                    </span><span class="n">onSettings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">onSettings</span>
+</span><span id="__span-14-54"><span class="linenos" data-linenos="54 "></span><span class="w">                </span><span class="p">)</span>
+</span><span id="__span-14-55"><span class="linenos" data-linenos="55 "></span><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-14-56"><span class="linenos" data-linenos="56 "></span><span class="w">            </span><span class="n">entry</span><span class="o">&lt;</span><span class="n">Routes</span><span class="p">.</span><span class="na">AddEdit</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-14-57"><span class="linenos" data-linenos="57 "></span><span class="w">                </span><span class="kd">val</span><span class="w"> </span><span class="nv">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">bookId</span><span class="o">?.</span><span class="na">let</span><span class="p">(</span><span class="n">homeVm</span><span class="o">::</span><span class="n">find</span><span class="p">)</span>
+</span><span id="__span-14-58"><span class="linenos" data-linenos="58 "></span><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">route</span><span class="p">.</span><span class="na">bookId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-59"><span class="linenos" data-linenos="59 "></span><span class="w">                    </span><span class="n">AlertDialog</span><span class="p">(</span>
+</span><span id="__span-14-60"><span class="linenos" data-linenos="60 "></span><span class="w">                        </span><span class="n">onDismissRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">back</span><span class="p">,</span>
+</span><span id="__span-14-61"><span class="linenos" data-linenos="61 "></span><span class="w">                        </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Libro no disponible"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-14-62"><span class="linenos" data-linenos="62 "></span><span class="w">                        </span><span class="n">confirmButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-63"><span class="linenos" data-linenos="63 "></span><span class="w">                            </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">back</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">"Volver"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-14-64"><span class="linenos" data-linenos="64 "></span><span class="w">                        </span><span class="p">}</span>
+</span><span id="__span-14-65"><span class="linenos" data-linenos="65 "></span><span class="w">                    </span><span class="p">)</span>
+</span><span id="__span-14-66"><span class="linenos" data-linenos="66 "></span><span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-67"><span class="linenos" data-linenos="67 "></span><span class="w">                    </span><span class="kd">val</span><span class="w"> </span><span class="nv">editorVm</span><span class="p">:</span><span class="w"> </span><span class="n">AddEditViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">viewModel</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-68"><span class="linenos" data-linenos="68 "></span><span class="w">                        </span><span class="n">AddEditViewModel</span><span class="p">(</span><span class="n">original</span><span class="p">)</span>
+</span><span id="__span-14-69"><span class="linenos" data-linenos="69 "></span><span class="w">                    </span><span class="p">}</span>
+</span><span id="__span-14-70"><span class="linenos" data-linenos="70 "></span><span class="w">                    </span><span class="n">AddEditScreen</span><span class="p">(</span>
+</span><span id="__span-14-71"><span class="linenos" data-linenos="71 "></span><span class="w">                        </span><span class="n">addEditViewModel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">editorVm</span><span class="p">,</span>
+</span><span id="__span-14-72"><span class="linenos" data-linenos="72 "></span><span class="w">                        </span><span class="n">onSave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-14-73"><span class="linenos" data-linenos="73 "></span><span class="w">                            </span><span class="n">homeVm</span><span class="p">.</span><span class="na">save</span><span class="p">(</span><span class="n">book</span><span class="p">)</span>
+</span><span id="__span-14-74"><span class="linenos" data-linenos="74 "></span><span class="w">                            </span><span class="n">back</span><span class="p">()</span>
+</span><span id="__span-14-75"><span class="linenos" data-linenos="75 "></span><span class="w">                        </span><span class="p">},</span>
+</span><span id="__span-14-76"><span class="linenos" data-linenos="76 "></span><span class="w">                        </span><span class="n">onBack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">back</span>
+</span><span id="__span-14-77"><span class="linenos" data-linenos="77 "></span><span class="w">                    </span><span class="p">)</span>
+</span><span id="__span-14-78"><span class="linenos" data-linenos="78 "></span><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-14-79"><span class="linenos" data-linenos="79 "></span><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-14-80"><span class="linenos" data-linenos="80 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-14-81"><span class="linenos" data-linenos="81 "></span><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-14-82"><span class="linenos" data-linenos="82 "></span><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="71-entender-cuanto-dura-cada-estado">7.1. Entender cuánto dura cada estado<a class="headerlink" href="#71-entender-cuanto-dura-cada-estado" title="Permanent link">¶</a></h3>
+<p>Los decoradores permiten conservar el estado de interfaz de cada entrada y proporcionar un almacén de ViewModels propio por destino. Importa dónde se llama a <code>viewModel()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Instancia</th>
+<th>Dónde se obtiene</th>
+<th>Consecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>homeVm</code></td>
+<td>Antes de <code>NavDisplay</code>, en la actividad</td>
+<td>El editor consulta y guarda en el mismo catálogo que Home</td>
+</tr>
+<tr>
+<td><code>loginVm</code></td>
+<td>Dentro de la entrada Login</td>
+<td>Al regresar se conserva el correo mientras Login siga en la pila</td>
+</tr>
+<tr>
+<td><code>editorVm</code></td>
+<td>Dentro de la entrada AddEdit</td>
+<td>El borrador sobrevive al giro y se descarta al retirar la entrada</td>
+</tr>
+</tbody>
+</table>
+<p>Si el ID recibido ya no existe, mostramos el diálogo de la fase 1. Tratarlo como un alta permitiría crear un duplicado por error. Al guardar se ejecuta primero <code>homeVm.save(book)</code> y después <code>back()</code>. Cancelar y Atrás solo retiran la entrada.</p>
+<p>El catálogo permanece en memoria mientras viva el ViewModel de la actividad. Volver a Login y entrar con otro correo comparte ese catálogo de práctica. Tras la muerte del proceso se pierden los cambios del catálogo y los borradores. Los UUID de los ejemplos se generan de nuevo y una ruta restaurada podría apuntar a una ficha inexistente. Los ajustes de apariencia siguen su mecanismo de persistencia de la fase 1.</p>
+<h3 id="72-revisar-los-archivos-que-se-conservan">7.2. Revisar los archivos que se conservan<a class="headerlink" href="#72-revisar-los-archivos-que-se-conservan" title="Permanent link">¶</a></h3>
+<p>Mantén <strong>MainActivity.kt</strong>, <strong>ui/theme</strong>, <strong>LoginBody.kt</strong>, <strong>Routes.kt</strong> y los componentes visuales de Home. La llamada a <code>NavigationWrapper</code> conserva <code>onSettings</code>. En <strong>HomeScreen.kt</strong> la pestaña sigue leyendo <code>state.index</code> y la cuadrícula recibe <code>state.visible</code>.</p>
+<p>Usa <strong>Find in Files</strong> en el código de <code>app</code>. Comprueba que ya no hay imports de <code>com.pmdm.mybookshelf.model.Book</code> ni de <code>com.pmdm.mybookshelf.data.BooksRepository</code>. Debe existir una sola definición de <code>getInitialBooks()</code>. Ejecuta <strong>Build → Make Project</strong> o compila el módulo desde el terminal de Windows en la raíz del proyecto.</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-15-1"><span class="linenos" data-linenos="1 "></span><span class="p">.\</span><span class="n">gradlew</span><span class="p">.</span><span class="n">bat</span> <span class="p">:</span><span class="n">app</span><span class="p">:</span><span class="n">assembleDebug</span>
+</span></code></pre></div>
+<h2 id="8-verificar-la-migracion">8. Verificar la migración<a class="headerlink" href="#8-verificar-la-migracion" title="Permanent link">¶</a></h2>
+<p>Parte de un arranque nuevo y ejecuta las pruebas en orden. Los recuentos se expresan como <strong>Todos / Favoritos / Leídos</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Acción</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceso</td>
+<td>Escribe <code>ana@ejemplo.es</code> y pasa de 7 a 8 caracteres</td>
+<td>Entrar se habilita con el octavo carácter</td>
+</tr>
+<tr>
+<td>Catálogo</td>
+<td>Entra y recorre las tres pestañas</td>
+<td>16 / 3 / 3</td>
+</tr>
+<tr>
+<td>Rotación</td>
+<td>Abre Favoritos y gira la pantalla</td>
+<td>Siguen seleccionados los 3 favoritos</td>
+</tr>
+<tr>
+<td>Cancelación</td>
+<td>Edita Los Diablos, cambia el título y cancela</td>
+<td>La ficha conserva el título y ambas marcas</td>
+</tr>
+<tr>
+<td>Validación</td>
+<td>Abre un alta, escribe título y autor, borra el año y prueba <code>20a4</code></td>
+<td>Guardar continúa deshabilitado y la aplicación sigue abierta</td>
+</tr>
+<tr>
+<td>Borrador</td>
+<td>Escribe <code>2024</code>, marca ambas casillas y gira</td>
+<td>Se mantienen los campos y las marcas</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>Guarda el libro</td>
+<td>17 / 4 / 4</td>
+</tr>
+<tr>
+<td>Edición</td>
+<td>Desde Favoritos, cambia el título del nuevo libro, desmarca Favorito y guarda</td>
+<td>17 / 3 / 4. La ficha renombrada sigue en Leídos</td>
+</tr>
+<tr>
+<td>Independencia</td>
+<td>Abre otra alta, escribe «Temporal», cancela y abre un alta nueva</td>
+<td>El título aparece vacío</td>
+</tr>
+<tr>
+<td>Apariencia</td>
+<td>Cambia modo, paleta y fuente en Ajustes</td>
+<td>Se aplica el tema sin perder el catálogo ni el filtro</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diagnostico-de-errores">Diagnóstico de errores<a class="headerlink" href="#diagnostico-de-errores" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Unresolved reference: observeAsState</code></td>
+<td>Sincroniza Gradle y comprueba el import de <code>androidx.compose.runtime.livedata</code></td>
+</tr>
+<tr>
+<td>Error en el delegado <code>by</code></td>
+<td>Importa <code>androidx.compose.runtime.getValue</code> en el archivo que observa el estado</td>
+</tr>
+<tr>
+<td>No se puede crear <code>HomeViewModel</code></td>
+<td>Usa el inicializador con <code>LocalBooksRepository()</code> del paso 7</td>
+</tr>
+<tr>
+<td>Todos muestra solo los favoritos</td>
+<td>Comprueba que <code>select</code> parte siempre de <code>repository.getAllBooks()</code></td>
+</tr>
+<tr>
+<td>Una edición aumenta el total</td>
+<td>Revisa que el guardado use <code>state.book.copy</code> y conserve <code>id</code></td>
+</tr>
+<tr>
+<td>Un alta recupera datos cancelados</td>
+<td>Comprueba los dos decoradores y la ubicación de <code>viewModel</code> dentro de AddEdit</td>
+</tr>
+<tr>
+<td>La portada no aparece</td>
+<td>Comprueba el nombre del recurso, sin extensión, en <code>res/drawable</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="comprobacion-razonada">Comprobación razonada<a class="headerlink" href="#comprobacion-razonada" title="Permanent link">¶</a></h3>
+<p>Coloca puntos de interrupción en <code>updateBook</code>, <code>bookToSave</code>, <code>LocalBooksRepository.save</code> y <code>HomeViewModel.select</code>. Abre un libro desde Favoritos, desmarca la casilla y cancela. Repite la operación guardando. Observa en qué momento cambia el catálogo y compara el ID antes y después.</p>
+<p>En la primera ejecución solo debe cambiar el borrador durante la edición. En la segunda, Guardar valida la ficha, el repositorio sustituye el libro y Home recalcula la pestaña. El ID permanece igual en todo el recorrido. Esa diferencia explica por qué la aplicación puede descartar cambios sin restaurar manualmente los datos originales.</p>
+<h2 id="referencias">Referencias<a class="headerlink" href="#referencias" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://developer.android.com/topic/libraries/architecture/livedata?hl=es-419">Android Developers · LiveData</a></li>
+<li><a href="https://developer.android.com/develop/ui/compose/state?hl=es-419">Android Developers · Estado en Compose</a></li>
+<li><a href="https://developer.android.com/guide/navigation/navigation-3/save-state?hl=es-419">Android Developers · Gestión del estado en Navigation 3</a></li>
+</ul>
+<!-- Resultados de Aprendizaje & Criterios de Evaluación -->
+<!-- Instrumentos de Evaluación -->
+<!-- Instrumentos de Calificación -->
+<!-- Tipo de actividades -->
+<!-- Otras abreviaciones -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="01_Fase1_Proyecto_MyBookshelf.html" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Fase 1: Creación del proyecto">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Fase 1: Creación del proyecto
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ut/ut01/ResumenUT.html" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Propuesta didáctica UT 01">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Propuesta didáctica UT 01
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      2026-2027 Pablo Rabasco (by <a href="https://gines-lopez.github.io/" title="Web de Ginés López García" target="_blank" rel="noopener">Ginés López García</a>)
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/prabasco" target="_blank" rel="noopener" title="GitHub de Pablo Rabasco" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://prabasco.github.io" target="_blank" rel="noopener" title="Apuntes de Pablo Rabasco" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zm32 104c0-13.3 10.7-24 24-24 137 0 248 111 248 248 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-110.5-89.5-200-200-200-13.3 0-24-10.7-24-24m0 96c0-13.3 10.7-24 24-24 83.9 0 152 68.1 152 152 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-57.4-46.6-104-104-104-13.3 0-24-10.7-24-24m0 120a32 32 0 1 1 64 0 32 32 0 1 1-64 0"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:&lt;p.rabascorodriguez@edu.gva.es&gt;" target="_blank" rel="noopener" title="Correo electrónico de Pablo Rabasco" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["header.autohide", "toc.integrate", "navigation.indexes", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "content.tooltips", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
